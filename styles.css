@@ -1894,8 +1894,7 @@ form.contact-form {
    ========================================================= */
 
 .site-footer {
-  padding: 56px 0;
-   border-top: 0.5px solid #222222;
+  padding: 36px 0 24px;
 }
 
 .site-footer .wrap {
@@ -1913,8 +1912,7 @@ form.contact-form {
 }
 
 .site-footer h3 {
-  font-size: clamp(24px, 3vw, 36px);
-
+  font-size: clamp(22px, 2.5vw, 30px);
   margin-bottom: 8px;
 }
 
@@ -1929,35 +1927,28 @@ form.contact-form {
   flex-shrink: 0;
 }
 
+
 .footer-links-col {
   display: flex;
-
   flex-direction: column;
-
   align-items: flex-start;
-
-  gap: 14px;
+  gap: 8px;
 }
 
 .footer-links-col a {
   font-family: var(--body);
-
-  font-size: clamp(18px, 2vw, 22px);
-
+  font-size: 17px;
   color: var(--ink);
 
-  transition:
-    opacity 0.2s ease;
+  transition: opacity 0.2s ease;
 }
+
 
 .footer-contact {
   display: flex;
-
   flex-direction: column;
-
-  margin-top: 14px;
-
-  gap: 3px;
+  margin-top: 8px;
+  gap: 2px;
 }
 
 .footer-contact a,
@@ -1971,8 +1962,7 @@ form.contact-form {
 
 .footer-bottom {
   display: block !important;
-
-  margin-top: 40px;
+  margin-top: 20px;
 }
 
 .footer-fine {
@@ -1996,18 +1986,18 @@ form.contact-form {
   /* ----------------------------------------------------------
      FOOTER
      ---------------------------------------------------------- */
+   
+.site-footer {
+  padding: 32px 0 24px !important;
+  overflow: hidden;
+}
 
-  .site-footer {
-    padding: 55px 0 30px !important;
-    overflow: hidden;
-  }
 
-
-  .site-footer > .wrap:first-child {
-    display: grid !important;
-    grid-template-columns: 1fr !important;
-    gap: 40px !important;
-  }
+.site-footer > .wrap:first-child {
+  display: grid !important;
+  grid-template-columns: 1fr !important;
+  gap: 24px !important;
+}
 
 
   /* ----------------------------------------------------------
@@ -2160,18 +2150,15 @@ form.contact-form {
      COPYRIGHT
      ---------------------------------------------------------- */
 
-  .site-footer .footer-bottom {
-    display: block !important;
-
-    width: 100% !important;
-    max-width: none !important;
-
-    margin: 38px auto 0 !important;
-    padding-left: 20px !important;
-    padding-right: 20px !important;
-
-    text-align: center !important;
-  }
+.site-footer .footer-bottom {
+  display: block !important;
+  width: 100% !important;
+  max-width: none !important;
+  margin: 20px auto 0 !important;
+  padding-left: 20px !important;
+  padding-right: 20px !important;
+  text-align: center !important;
+}
 
 
   .site-footer .footer-fine {
