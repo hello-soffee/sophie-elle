@@ -2978,17 +2978,15 @@ form.contact-form {
 }
 
 
-
-
 /* =========================================================
-   PHOTOGRAPHY — INTERACTIVE IMAGE PILES
+   PHOTOGRAPHY — HORIZONTAL IMAGE ARCHIVE
    ========================================================= */
 
 .photo-piles-section {
   padding: 40px 0 100px;
 }
 
-/* Instruction text — top right */
+/* INTRODUCTION — TOP RIGHT */
 
 .pile-intro {
   display: flex;
@@ -3008,51 +3006,51 @@ form.contact-form {
   margin: 0;
 }
 
-/* Three piles side by side */
+/* HORIZONTAL SCROLL CONTAINER */
+
+.photo-piles-scroll {
+  width: 100%;
+  overflow-x: auto;
+  overflow-y: hidden;
+
+  -webkit-overflow-scrolling: touch;
+
+  scrollbar-width: thin;
+  scrollbar-color: var(--ink) transparent;
+}
+
+/* PHOTO PILES — HORIZONTAL ROW */
 
 .photo-piles-gallery {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: center;
 
-  column-gap: 80px;
-  align-items: start;
+  width: max-content;
+  max-width: none;
 
-  max-width: 1800px;
-  width: 100%;
+  gap: 100px;
 
-  padding-left: 24px;
-  padding-right: 24px;
+  padding:
+    50px
+    max(32px, calc((100vw - 1600px) / 2))
+    60px;
 }
 
-
-/* Each pile has its own stage */
+/* INDIVIDUAL PILE */
 
 .photo-pile {
   position: relative;
 
-  width: 100%;
-  height: 400px;
-
-  min-width: 0;
-  overflow: visible;
-}
-
-/* Individual photographs */
-
-
-/* INDIVIDUAL PHOTO PILE */
-
-.photo-pile {
-  position: relative;
-  width: 100%;
+  flex: 0 0 400px;
+  width: 400px;
   height: 500px;
+
   min-width: 0;
   overflow: visible;
 }
 
-/* INDIVIDUAL PHOTOGRAPHS */
-
-/* INDIVIDUAL PHOTOGRAPHS */
+/* INDIVIDUAL PHOTOGRAPH */
 
 .pile-photo {
   position: absolute;
@@ -3075,11 +3073,10 @@ form.contact-form {
   touch-action: none;
   user-select: none;
 
-  /* No shadow on the button */
   box-shadow: none;
 }
 
-/* Shadow follows the actual image */
+/* IMAGE — NATURAL ASPECT RATIO */
 
 .pile-photo img {
   display: block;
@@ -3098,11 +3095,10 @@ form.contact-form {
   -webkit-user-drag: none;
 }
 
-/* Dragging */
+/* DRAGGING */
 
 .pile-photo.is-dragging {
   cursor: grabbing;
-  box-shadow: none;
 }
 
 .pile-photo.is-dragging img {
@@ -3110,7 +3106,7 @@ form.contact-form {
 }
 
 /* =========================================================
-   MOBILE — THREE PILES, NO DRAGGING
+   MOBILE — VERTICAL IMAGE PILES, NO DRAGGING
    ========================================================= */
 
 @media (max-width: 800px) {
@@ -3118,8 +3114,6 @@ form.contact-form {
   .photo-piles-section {
     padding: 30px 0 60px;
   }
-
-  /* Instruction text */
 
   .pile-intro {
     margin-bottom: 35px;
@@ -3130,19 +3124,37 @@ form.contact-form {
     font-size: 13px;
   }
 
-  /* Stack collections vertically */
+  /* Disable horizontal scrolling */
+
+  .photo-piles-scroll {
+    overflow: visible;
+  }
+
+  /* Stack piles vertically */
 
   .photo-piles-gallery {
-    display: grid;
-    grid-template-columns: 1fr;
-    gap: 50px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
 
     width: 100%;
     max-width: 100%;
 
-    padding-left: 24px;
-    padding-right: 24px;
+    gap: 50px;
+    padding: 30px 24px 60px;
   }
+
+  /* Mobile pile dimensions */
+
+  .photo-pile {
+    flex: 0 0 auto;
+
+    width: 100%;
+    max-width: 420px;
+    height: 420px;
+  }
+
+  /* Mobile photograph */
 
   .pile-photo {
     width: max-content;
@@ -3162,6 +3174,4 @@ form.contact-form {
     object-fit: contain;
   }
 
-
 }
-
