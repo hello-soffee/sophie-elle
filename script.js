@@ -99,15 +99,11 @@ function initFooter() {
         >
 
         <p>
-          montreal-based photographer & graphic designer
+          montreal-based photographer & visual designer
         </p>
 
         <a href="photography.html">
           photography
-        </a>
-
-        <a href="design.html">
-          graphic design
         </a>
 
         <a
