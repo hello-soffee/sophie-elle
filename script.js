@@ -32,7 +32,6 @@ document.head.appendChild(vercelAnalytics);
 document.addEventListener('DOMContentLoaded', function () {
   initFooter();
   initMobileNav();
-  initSplitPanels();
   initAccordions();
   initLightbox();
   initEnvelopes();
@@ -165,32 +164,6 @@ function initMobileNav() {
     nav.classList.toggle('open');
     toggle.classList.toggle('open');
     document.body.classList.toggle('nav-open');
-  });
-}
-
-
-/* ============================================================
-   SPLIT PANELS
-   ============================================================ */
-
-function initSplitPanels() {
-  var splitPanels = document.querySelectorAll('.split-panel');
-
-  splitPanels.forEach(function (panel) {
-    panel.addEventListener('click', function (e) {
-      if (e.target.closest('.btn')) return;
-
-      var alreadyExpanded =
-        panel.classList.contains('expanded');
-
-      splitPanels.forEach(function (p) {
-        p.classList.remove('expanded');
-      });
-
-      if (!alreadyExpanded) {
-        panel.classList.add('expanded');
-      }
-    });
   });
 }
 
