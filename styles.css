@@ -3013,14 +3013,17 @@ form.contact-form {
 .photo-piles-gallery {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 24px;
+
+  column-gap: 80px;
   align-items: start;
 
-  max-width: 1600px;
+  max-width: 1800px;
   width: 100%;
+
   padding-left: 24px;
   padding-right: 24px;
 }
+
 
 /* Each pile has its own stage */
 
@@ -3057,7 +3060,7 @@ form.contact-form {
   transform: translate(-50%, -50%);
 
   display: block;
-  width: 100%;
+  width: 92%;
   max-width: 100%;
 
   padding: 0;
