@@ -3101,20 +3101,51 @@ form.contact-form {
 
 @media (max-width: 800px) {
 
+  .photo-piles-section {
+    padding: 30px 0 60px;
+  }
+
+  /* Instruction text */
+
+  .pile-intro {
+    margin-bottom: 35px;
+  }
+
+  .pile-intro p {
+    max-width: 280px;
+    font-size: 13px;
+  }
+
+  /* Stack collections vertically */
+
   .photo-piles-gallery {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 10px;
-    padding-left: 16px;
-    padding-right: 16px;
-  }
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 50px;
 
-  .photo-pile {
-    height: 210px;
-  }
-
-  .pile-photo {
     width: 100%;
     max-width: 100%;
+
+    padding-left: 24px;
+    padding-right: 24px;
+  }
+
+  /* Larger individual piles */
+
+  .photo-pile {
+    width: 100%;
+    height: 420px;
+
+    position: relative;
+    overflow: visible;
+  }
+
+  /* Larger photographs */
+
+  .pile-photo {
+    width: 90%;
+    max-width: 420px;
+
     cursor: pointer;
     touch-action: pan-y;
   }
@@ -3122,7 +3153,8 @@ form.contact-form {
   .pile-photo img {
     width: 100%;
     height: auto;
-    max-height: 180px;
+    max-height: 380px;
+    object-fit: contain;
   }
 
 }
