@@ -37,6 +37,7 @@ document.addEventListener('DOMContentLoaded', function () {
   initEnvelopes();
   initActiveNav();
   initDragGallery();
+   initPhotoPiles();
 });
 
 /* ============================================================
@@ -198,6 +199,173 @@ function initAccordions() {
   });
 }
 
+
+/* ============================================================
+   PHOTOGRAPHY — INDIVIDUALLY DRAGGABLE IMAGE PILES
+   ============================================================ */
+
+function initPhotoPiles() {
+
+  const piles = document.querySelectorAll('.photo-pile');
+  if (!piles.length) return;
+
+  const mobile = window.matchMedia('(max-width: 800px)');
+
+  piles.forEach(function (pile) {
+
+    const photos = Array.from(
+      pile.querySelectorAll('.pile-photo')
+    );
+
+    if (!photos.length) return;
+
+    // Back-to-front order.
+    // The last photograph is initially on top.
+    let order = photos.slice();
+
+    function updateLayers() {
+      order.forEach(function (photo, index) {
+        photo.style.zIndex = index + 1;
+      });
+    }
+
+    function bringToFront(photo) {
+      order = order.filter(function (item) {
+        return item !== photo;
+      });
+
+      order.push(photo);
+      updateLayers();
+    }
+
+    function nextPhoto() {
+      // Move the top photograph to the back.
+      order.unshift(order.pop());
+      updateLayers();
+    }
+
+    function previousPhoto() {
+      // Bring the bottom photograph to the front.
+      order.push(order.shift());
+      updateLayers();
+    }
+
+    // Small offsets — no rotation.
+    const offsets = [
+      { x: -5, y: -5 },
+      { x: 6, y: 5 },
+      { x: 0, y: 0 }
+    ];
+
+    photos.forEach(function (photo, index) {
+
+      const offset = offsets[index % offsets.length];
+
+      photo.style.left = `calc(50% + ${offset.x}px)`;
+      photo.style.top = `calc(50% + ${offset.y}px)`;
+
+      let start = null;
+      let moved = false;
+      let suppressClick = false;
+
+      photo.addEventListener('pointerdown', function (event) {
+
+        if (mobile.matches) return;
+
+        if (event.pointerType === 'mouse' && event.button !== 0) {
+          return;
+        }
+
+        start = {
+          id: event.pointerId,
+          x: event.clientX,
+          y: event.clientY,
+          left: photo.offsetLeft,
+          top: photo.offsetTop
+        };
+
+        moved = false;
+      });
+
+      photo.addEventListener('pointermove', function (event) {
+
+        if (!start || mobile.matches) return;
+        if (event.pointerId !== start.id) return;
+
+        const dx = event.clientX - start.x;
+        const dy = event.clientY - start.y;
+
+        if (!moved && Math.hypot(dx, dy) > 5) {
+
+          moved = true;
+          bringToFront(photo);
+
+          photo.classList.add('is-dragging');
+
+          try {
+            photo.setPointerCapture(event.pointerId);
+          } catch (error) {}
+        }
+
+        if (!moved) return;
+
+        photo.style.left = (start.left + dx) + 'px';
+        photo.style.top = (start.top + dy) + 'px';
+      });
+
+      function endDrag() {
+
+        if (moved) {
+          suppressClick = true;
+        }
+
+        photo.classList.remove('is-dragging');
+
+        start = null;
+        moved = false;
+      }
+
+      photo.addEventListener('pointerup', endDrag);
+      photo.addEventListener('pointercancel', endDrag);
+
+      photo.addEventListener('click', function (event) {
+
+        // Dragging should never trigger the slideshow.
+        if (suppressClick) {
+          suppressClick = false;
+          return;
+        }
+
+        // Clicking an exposed photo brings it forward.
+        if (order[order.length - 1] !== photo) {
+          bringToFront(photo);
+          return;
+        }
+
+        // Keyboard activation advances the pile.
+        if (event.detail === 0) {
+          nextPhoto();
+          return;
+        }
+
+        const rect = photo.getBoundingClientRect();
+        const midpoint = rect.left + rect.width / 2;
+
+        if (event.clientX >= midpoint) {
+          nextPhoto();
+        } else {
+          previousPhoto();
+        }
+
+      });
+
+    });
+
+    updateLayers();
+
+  });
+
+}
 
 /* ============================================================
    LIGHTBOX
