@@ -3013,8 +3013,13 @@ form.contact-form {
 .photo-piles-gallery {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 30px;
+  gap: 24px;
   align-items: start;
+
+  max-width: 1600px;
+  width: 100%;
+  padding-left: 24px;
+  padding-right: 24px;
 }
 
 /* Each pile has its own stage */
@@ -3031,16 +3036,28 @@ form.contact-form {
 
 /* Individual photographs */
 
+
+/* INDIVIDUAL PHOTO PILE */
+
+.photo-pile {
+  position: relative;
+  width: 100%;
+  height: 500px;
+  min-width: 0;
+  overflow: visible;
+}
+
+/* INDIVIDUAL PHOTOGRAPHS */
+
 .pile-photo {
   position: absolute;
 
   left: 50%;
   top: 50%;
-
   transform: translate(-50%, -50%);
 
   display: block;
-  width: max-content;
+  width: 100%;
   max-width: 100%;
 
   padding: 0;
@@ -3057,18 +3074,15 @@ form.contact-form {
 
 .pile-photo img {
   display: block;
-
-  width: auto;
+  width: 100%;
   height: auto;
-
-  max-width: 100%;
-  max-height: 350px;
-
+  max-height: 450px;
   object-fit: contain;
 
   pointer-events: none;
   -webkit-user-drag: none;
 }
+
 
 /* Dragging */
 
@@ -3084,22 +3098,11 @@ form.contact-form {
 
 @media (max-width: 800px) {
 
-  .photo-piles-section {
-    padding: 30px 0 60px;
-  }
-
-  .pile-intro {
-    margin-bottom: 25px;
-  }
-
-  .pile-intro p {
-    max-width: 280px;
-    font-size: 13px;
-  }
-
   .photo-piles-gallery {
     grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 10px;
+    padding-left: 16px;
+    padding-right: 16px;
   }
 
   .photo-pile {
@@ -3107,14 +3110,17 @@ form.contact-form {
   }
 
   .pile-photo {
+    width: 100%;
+    max-width: 100%;
     cursor: pointer;
     touch-action: pan-y;
   }
 
   .pile-photo img {
+    width: 100%;
+    height: auto;
     max-height: 180px;
   }
 
 }
-
 
